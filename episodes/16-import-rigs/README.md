@@ -1,11 +1,10 @@
-<!-- draft until recorded: written from the storyline on 2 Nov 2026; menu names and values marked "confirm" are checked against the recording, then this note is removed -->
 # Episode 16: Import 20 rigs from a spreadsheet with an import set
 
 Paths: A
 
 In this episode you load twenty rigs from a CSV file with an import set and a transform map, then load the file again to show that it does not create copies. Typing twenty rigs by hand takes an hour and adds mistakes, and the spreadsheet changes later.
 
-New terms: data source, import set, staging table, transform map, field map, coalesce.
+New terms: data source, import set, staging table, transform map, field map, coalesce, choice action.
 
 ## Files in this folder
 
@@ -15,20 +14,23 @@ New terms: data source, import set, staging table, transform map, field map, coa
 ## Before you start
 
 - You finished [episode 15](../15-loan-table): ARC-RIG-001 exists and is On loan.
-- Sign in as `admin`. Use your scope prefix in place of `x_arcwl_loans` if yours differs.
+- Sign in as `admin`. Use your own scope in place of `x_2016477_equipm_0` if yours differs (the Rig table is `x_2016477_equipm_0_rig`).
 
 ## Steps
 
-1. Open `rigs.csv` in VS Code and read the header: asset_tag, name, type, state, location. Look at the data before loading it.
-2. Open the All menu, System Import Sets, Load Data (confirm). The wizard creates a staging table, the plain holding table where rows land first.
-3. Import set table: Create table, label `Rig import`. Source: File. Format: CSV. Choose `rigs.csv` and click Submit. The twenty rows are loaded, but not in Rig yet.
-4. Create a transform map named `Rig import to Rig` with target table Rig (`x_arcwl_loans_rig`).
-5. In Field Maps click Auto Map Matching Fields (confirm). Open each of the five maps and read source and target.
-6. Open the asset_tag map and tick Coalesce. The tag never repeats, so it is the rule for "same record".
-7. Open the type and state maps and read the choice setting; do not change it.
-8. Run the transform. The history shows the counts. The video expects 19 inserted and 1 updated because ARC-RIG-001 already exists; read your own counts.
-9. Open Equipment Loans, Rigs: twenty rows. ARC-RIG-001 is still On loan.
-10. Open `rigs-reload.csv` and find ARC-RIG-004 in Lab C. Load it into Rig import with Load Data and run the same transform. Nothing new is inserted; the rows are updated. The Rigs list still holds twenty rows and ARC-RIG-004 shows Lab C.
+1. Open `rigs.csv` in VS Code and read the header: asset_tag, name, type, state, location. Look at the data before loading it, including the stored values such as on_loan and thermal_chamber.
+2. In the instance open the All menu, filter for `Load Data` and open System Import Sets > Load Data. The wizard creates a staging table, the plain holding table where rows land first.
+3. Import set table: Create table, Label `Rig import`. The name fills in as `x_2016477_equipm_0_rig_import`: the prefix is the application scope. Source of the import: File. Choose `rigs.csv` and click Submit. The progress page shows Complete, Success and "Processed: 20, inserts 20": twenty rows went into the staging table, not into Rig yet.
+4. Open Loaded data: 20 rows in import set ISET0010003, State Pending. Go back to the progress page.
+5. Click Create transform map. Name `Rig import to Rig`, Source table Rig import, Application Equipment Loans, Target table Rig (`x_2016477_equipm_0_rig`). From the header menu choose Save.
+6. In Related Links click Auto Map Matching Fields. "Field maps created" and the Field Maps tab lists 5: u_name to name, u_type to type, u_asset_tag to asset_tag, u_location to location and u_state to state.
+7. Open the u_asset_tag map and tick Coalesce, then Update. The list shows Coalesce true. The tag never repeats, so it is the rule for "same record".
+8. Look at the type and state maps. Each has a Choice action, create by default (the other options are ignore and reject). The field map form does not show it, so do not change it.
+9. In Related Links click Transform. In "Specify Import set and Transform map" check ISET0010003 and the map Rig import to Rig, then click Transform. When "Transformation complete" shows, open the Transform history: Total 20, Inserts 19, Updates 0, Ignored 1, Skipped 0, Errors 0. ARC-RIG-001 is in the file unchanged, so it is ignored.
+10. Open Equipment Loans > Rigs: "1 to 20 of 20". ARC-RIG-019 shows in_repair, and ARC-RIG-001 is still On loan in Lab A.
+11. Open `rigs-reload.csv` and find ARC-RIG-004 in Lab C (line 5).
+12. Load Data again, choose Existing table, pick `Rig import [x_2016477_equipm_0_rig_import]`, choose `rigs-reload.csv` and Submit. Progress again says "Processed: 20, inserts 20": those are rows into the staging table. Click Run Transform and Transform (ISET0010004). The history shows Total 20, Inserts 0, Updates 1, Ignored 19, Errors 0: only ARC-RIG-004 changed.
+13. Open Equipment Loans > Rigs again: 20 rows and ARC-RIG-004 shows Lab C.
 
 Result: exactly twenty rigs, and a second run creates no copies.
 

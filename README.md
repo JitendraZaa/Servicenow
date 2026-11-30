@@ -68,6 +68,7 @@ Base address for the folders: https://github.com/JitendraZaa/Servicenow/tree/mai
 | 17 | Roles and access rules | A D | [17-roles-and-acls](https://github.com/JitendraZaa/Servicenow/tree/main/episodes/17-roles-and-acls) |
 | 18 | Policies and packaging | A D | [18-policies-and-packaging](https://github.com/JitendraZaa/Servicenow/tree/main/episodes/18-policies-and-packaging) |
 | 19 | Where code runs | D | [19-where-code-runs](https://github.com/JitendraZaa/Servicenow/tree/main/episodes/19-where-code-runs) |
+| 19a | JavaScript in three ideas | D | [19a-javascript-basics](https://github.com/JitendraZaa/Servicenow/tree/main/episodes/19a-javascript-basics) |
 | 20 | GlideRecord: reading | D | [20-gliderecord-query](https://github.com/JitendraZaa/Servicenow/tree/main/episodes/20-gliderecord-query) |
 | 21 | GlideRecord: writing | D | [21-gliderecord-write](https://github.com/JitendraZaa/Servicenow/tree/main/episodes/21-gliderecord-write) |
 | 22 | Business rules | D | [22-business-rule](https://github.com/JitendraZaa/Servicenow/tree/main/episodes/22-business-rule) |

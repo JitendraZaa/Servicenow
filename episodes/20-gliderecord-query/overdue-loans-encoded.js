@@ -1,22 +1,21 @@
 /**
  * @author Jitendra Zaa
- * Episode 20: the same search, from an encoded query copied from a list filter.
+ * Episode 20: list active loans that are past their due date.
  * Run in Scripts - Background with the scope set to Equipment Loans.
  */
 
-var gr = new GlideRecord('x_arcwl_loans_loan');
-// Copy query from the list filter gives one string for both conditions.
-gr.addEncodedQuery('state=active^due_date<javascript:gs.beginningOfToday()');
-gr.orderBy('due_date');
-gr.query();
+var today = new GlideDate().getValue();  // today as yyyy-MM-dd
 
-var count = 0;
+var gr = new GlideRecord('x_2016477_equipm_0_loan');  // the Loan table
+gr.addEncodedQuery('state=active^due_date<javascript:gs.beginningOfToday()');  // one string, copied from the list filter
+gr.orderBy('due_date');  // oldest first
+gr.query();  // run the search
+
+var count = 0;  // a counter starts at zero
+// repeat for each match
 while (gr.next()) {
-    count++;
-    gs.info(
-        gr.rig.asset_tag +
-        ' | ' + gr.borrower.getDisplayValue() +
-        ' | due ' + gr.getValue('due_date')
-    );
+	count++;  // add one
+	// dot-walk to the rig tag, and the borrower name instead of the sys_id
+	gs.info(gr.rig.asset_tag.toString() + ' | ' + gr.borrower.getDisplayValue() + ' | due ' + gr.getValue('due_date'));
 }
 gs.info('Overdue loans: ' + count);
